@@ -1,0 +1,11 @@
+#reconstructPar
+
+if [ -d "processor0" ]; then
+    mpirun --use-hwthread-cpus -np 16 compressibleInterFoam -parallel > log.compressibleInterFoam
+
+else
+	blockMesh > log.mesh
+	setFields > log.setFields
+	decomposePar > log.decompose
+	mpirun --use-hwthread-cpus -np 16 compressibleInterFoam -parallel > log.compressibleInterFoam
+fi
